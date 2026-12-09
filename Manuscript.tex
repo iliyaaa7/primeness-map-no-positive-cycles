@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={No positive periodic orbits for the primeness-measuring map},pdfauthor={Iliya Ravesh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{No positive periodic orbits for the primeness-measuring map}
+\author{Iliya Ravesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\delta(n)\) count ordered pairs \((a,b)\) with \(1<a,b<n\) and \(n\mid ab\).
+We prove that \(0\) is the only periodic point of \(\delta\), answering the second question of MathOverflow 357963. The proof classifies the possible maxima of a positive cycle and shows that, for every prime \(p\ge 7\), two iterations starting at \(p^2\) exceed \(p^2\).
+Consequently every orbit either reaches zero or tends to infinity.
+\end{abstract}
+
+\section{Introduction}
+
+The map \(\delta\) is recorded as OEIS sequence A268631 \cite{oeis}. The original MathOverflow question \cite{mo} asks for the least initial value whose orbit tends to infinity and whether any positive initial value is periodic. It gives a congruence obstruction to odd periods and identifies the forms at which the map decreases. We use those observations, rederive them for completeness, and rule out the remaining possible cycles. Extend \(\delta\) to \(0\) by \(\delta(0)=0\), and write \(\delta^{\circ k}\) for the \(k\)-fold iterate.
+
+\section{Counting and descent}
+
+\begin{lemma}
+For \(n\ge1\), put \(S(n)=\delta(n)+2n-1\). Then
+\[
+ S(n)=\sum_{d\mid n}d\,\varphi(n/d),\qquad
+ \frac{S(n)}{n}=\prod_{p^e\parallel n}\left(1+e\left(1-\frac1p\right)\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For each residue \(a\) modulo \(n\), there are \(\gcd(a,n)\) residues \(b\) satisfying \(ab=0\pmod n\). Exactly \(2n-1\) of all such pairs have a zero coordinate, and a coordinate equal to one forces the other to be zero. Thus \(S(n)\) counts all the residue pairs. Of the residues \(a\), exactly \(\varphi(n/d)\) have \(\gcd(a,n)=d\). Dividing the resulting sum by \(n\) and changing the divisor to \(n/d\) gives \(S(n)/n=\sum_{d\mid n}\varphi(d)/d\). The summand is multiplicative, with \(\varphi(p^j)/p^j=1-1/p\) for \(j\ge1\). Expanding the divisor sum as a product gives the formula.
+\end{proof}
+
+\begin{lemma}
+For every \(n\ge1\), \(\delta(n)\equiv1\pmod 4\) if \(4\mid n\), and \(\delta(n)\equiv0\pmod4\) otherwise. Moreover, if \(\delta(n)\le n\), then \(n\) is \(1\), a prime, a prime square, twice an odd prime, or \(8\).
+\end{lemma}
+
+\begin{proof}
+One may count the pairs with \(1\le a,b<n\), since a coordinate equal to one contributes no pairs. Reflection in either coordinate preserves the condition. Away from the midlines the reflection orbits have size four. For \(n\) odd there are no midlines with integer coordinates. For \(n=2t\), the admissible pairs on each midline have the other coordinate even, so there are \(t-1\) on each. Their intersection is admissible exactly when \(t\) is even. The total on the two midlines is therefore \(2(t-1)\) for \(t\) odd and \(2(t-1)-1\) for \(t\) even, proving the congruence.
+
+If \(\delta(n)\le n\), then \(S(n)/n<3\). Two distinct odd prime factors already contribute at least \((5/3)(9/5)=3\). If the only primes are \(2\) and an odd prime, then raising either of their exponents to at least two makes the product at least \(2(5/3)\) or \((3/2)(7/3)\), respectively. A pure power of an odd prime with exponent at least three has ratio at least \(3\). A power of \(2\) with exponent at least four also has ratio at least \(3\). The remaining forms are exactly those in the statement.
+\end{proof}
+
+\section{Elimination of positive cycles}
+
+\begin{lemma}
+If \(p\ge7\) is prime, then \(\delta^{\circ 2}(p^2)>p^2\).
+\end{lemma}
+
+\begin{proof}
+The product formula gives \(\delta(p^2)=(p-1)^2\). Write \(m=(p-1)^2\). If \(8\mid p-1\), then the exponent of \(2\) in \(m\) is at least six and its factor in \(S(m)/m\) is at least four. Otherwise \(p-1\) is even and at least six, so it has an odd prime divisor \(q\). In \(m\), the exponents of \(2\) and \(q\) are both at least two. The corresponding factors multiply to at least \(2(7/3)>4\). Thus in either case,
+\[
+ \delta(m)\ge 2m+1=p^2+(p-1)(p-3)>p^2.
+\]
+\end{proof}
+
+\begin{theorem}
+For every \(n>0\) and every \(k>0\), \(\delta^{\circ k}(n)\ne n\).
+\end{theorem}
+
+\begin{proof}
+Suppose a positive cycle exists and let \(M\) be its maximum. It satisfies \(\delta(M)\le M\), and, as an output of \(\delta\), it is congruent to zero or one modulo four. Thus \(M\) cannot be twice an odd prime. Both \(1\) and the primes map to zero. The exceptional small values have trajectories
+\[
+  4\to1\to0,\qquad 8\to5\to0,\qquad
+  9\to4\to1\to0,\qquad 25\to16\to17\to0.
+\]
+This leaves \(M=p^2\) for a prime \(p\ge7\). The preceding lemma forces \(\delta^{\circ 2}(M)>M\), contradicting maximality.
+\end{proof}
+
+\begin{corollary}
+Every orbit either reaches zero or tends to infinity.
+\end{corollary}
+
+\begin{proof}
+An orbit avoiding zero cannot repeat a value, since a repeated positive value is a periodic point. For every bound \(B\), it can therefore visit \(\{1,\ldots,B\}\) only finitely many times.
+\end{proof}
+
+The existence and least initial value of a divergent orbit remain open here. The theorem addresses the periodicity question in the original post. The current Lean target on Left to Solve concerns finite checks of the congruence and selected small values \cite{lts}.
+
+\section{Verification and AI disclosure}
+
+The accompanying Lean 4 file checks the general maximum-of-a-cycle argument for a map on the natural numbers whose positive image points eventually reach zero or exceed themselves. It also checks the final square inequality. The counting formula and its application to \(\delta\) are proved above in ordinary mathematical notation. OpenAI Codex developed the argument and the Lean verification and drafted the manuscript. This manuscript is a preprint.
+
+\begin{thebibliography}{9}
+\bibitem{mo} Z. A. K., \emph{Iteration of a primeness-measuring function},
+MathOverflow, question 357963. \url{https://mathoverflow.net/questions/357963}
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A268631. \url{https://oeis.org/A268631}
+\bibitem{lts} Left to Solve, \emph{Iteration of a primeness-measuring function}, entry mo-357963.
+\url{https://lefttosolve.com/p/mo-357963}
+\end{thebibliography}
+\end{document}
