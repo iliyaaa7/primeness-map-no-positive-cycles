@@ -27,3 +27,7 @@ The project pins Lean 4.33.1 and the Mathlib revision in `lakefile.toml`. To com
 OpenAI Codex developed the argument and the Lean verification and drafted the manuscript. The Lean kernel checked the two declarations in the accompanying file.
 
 [Original question](https://mathoverflow.net/questions/357963) · [Left to Solve entry](https://lefttosolve.com/p/mo-357963)
+
+## Finite benchmark
+
+[VerifiedTarget.lean](VerifiedTarget.lean) proves the five values and the congruence for every integer from 1 through 60 in the Left to Solve target. Run `lake env lean VerifiedTarget.lean` after setup. This finite calculation does not establish the absence of positive cycles. The manuscript addresses that separate question. OpenAI Codex assisted with the verification.
